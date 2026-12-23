@@ -20,7 +20,7 @@ Then add these under the Worker's Settings, Variables and Secrets, each as a **S
 
 ## Before launch
 1. Read, edit and publish the drafts at `/desk`. Drafts are only visible while signed in.
-2. In Settings, add the email address, Instagram and LinkedIn links and a portrait.
+2. In Settings, add the email address, Instagram and LinkedIn links. A picture added there replaces the portrait on the About page.
 3. In Settings, tick the box that lets search engines list the journal. Until then it stays unlisted.
 
 ## Where things are
