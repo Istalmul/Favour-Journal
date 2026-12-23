@@ -65,13 +65,13 @@ document.body.append(up);
 const place = () => { bar.classList.toggle('small', scrollY > 40); up.classList.toggle('on', scrollY > innerHeight * 1.2); };
 addEventListener('scroll', place, { passive: true }); place();
 
-// The front page film plays by itself. People who ask for less motion keep the still picture.
-const film = document.querySelector('.hero video');
+// The films on the front page and the Contact page play by themselves. People who ask for less motion keep the still picture.
+const film = document.querySelector('.scene video');
 if (film && calm) { film.autoplay = false; film.pause(); film.load(); }
 else if (film) {
   const play = () => film.play().catch(() => {});
   // Some browsers refuse a video that the server cannot send in pieces, so they get the whole file at once.
-  const whole = async () => { film.src = URL.createObjectURL(await (await fetch('/pictures/writing-desk.mp4')).blob()); play(); };
+  const whole = async () => { film.src = URL.createObjectURL(await (await fetch(film.lastElementChild.src)).blob()); play(); };
   if (film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) whole().catch(() => {});
   else film.lastElementChild.addEventListener('error', () => whole().catch(() => {}), { once: true });
   // A phone that saves battery may hold the film back until the page is touched.
