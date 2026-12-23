@@ -71,7 +71,8 @@ const film = document.querySelector('[data-film]');
 if (film && !calm && !navigator.connection?.saveData) {
   const hero = film.closest('.hero'), pen = film.getContext('2d'), frames = [], ready = new Map();
   let total = 0, shown = -1, busy = false, queued = 0;
-  const wanted = () => Math.round(Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight))) * (total - 1));
+  // The film goes round without a visible cut, one frame for every few pixels of scrolling, for as long as it is on screen.
+  const wanted = () => hero.getBoundingClientRect().bottom < 0 && shown >= 0 ? shown : Math.floor(Math.max(0, scrollY) / 8) % total;
   // A few unpacked frames are kept, so going back and forth is instant without filling a phone's memory.
   const unpack = async i => {
     if (ready.has(i)) return ready.get(i);
