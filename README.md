@@ -5,8 +5,10 @@ A small website with its own private writing desk. No WordPress, no plugins to u
 ## Run it on a computer
 `npm install`, then `npm run dev`, then open http://localhost:8888. The desk is at `/desk` (password `desk` on your own computer only). `npm test` runs the checks.
 
-## Put it online (Netlify)
-Deploy this folder to a Netlify project. Then, in the project's environment variables:
+## Put it online (Cloudflare)
+The site is a Cloudflare Worker called `favour-journal`; `wrangler.jsonc` describes it. Connect this repository to it under Workers & Pages (Create application, then GitHub) and every change to the repository's default branch goes online by itself. Leave the build command empty and the deploy command as `npx wrangler deploy`.
+
+Then add these under the Worker's Settings, Variables and Secrets, each as a **Secret**. They take effect straight away.
 
 | Name | What it is |
 | --- | --- |
@@ -14,7 +16,7 @@ Deploy this folder to a Netlify project. Then, in the project's environment vari
 | `RESEND_API_KEY`, `MAIL_FROM` | Turn on newsletter email, through resend.com. `MAIL_FROM` looks like `Favour <letters@yourdomain>`, on a domain verified there. |
 | `SITE_URL` | The final address, such as `https://yourdomain`, once there is one. |
 
-Deploy again after changing any of them.
+`npm run cloud` runs the Cloudflare version on a computer, with its own empty database.
 
 ## Before launch
 1. Read, edit and publish the drafts at `/desk`. Drafts are only visible while signed in.
@@ -23,7 +25,8 @@ Deploy again after changing any of them.
 
 ## Where things are
 - `lib/render.mjs` the pages, `public/styles.css` the look, `lib/plates.mjs` the illustrations
-- `lib/desk.mjs` the writing desk, `lib/app.mjs` what each address does, `lib/store.mjs` where writing is kept (Netlify Blobs)
+- `lib/desk.mjs` the writing desk, `lib/app.mjs` what each address does, `lib/store.mjs` where writing is kept (a Cloudflare D1 database, with pictures in KV)
+- `worker.mjs` the way in on Cloudflare, including the limit on form posts
 - `public/brand` the logo, monogram, favicon and social profile picture
 
 Settings has a backup button that downloads everything in one file.
