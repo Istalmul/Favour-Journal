@@ -27,7 +27,7 @@ writeFileSync(process.argv[2] || 'preview.html', `<!DOCTYPE html><html lang="en-
 <meta name="claude:search" content="A preview of The Favour Journal, a personal blog and editorial site by Favour Oshodin. Browse the front page, essays, marginal notes, six subjects, about, contact and subscribe pages, and search the essays. Cream, burgundy and gold, with illustrated scenes and notes set in the margin.">
 ${shell.match(/<link rel="stylesheet" href="https:[^>]+>/)[0]}<style>${readFileSync('public/styles.css', 'utf8')}</style></head><body>
 <p class="signed">This is a preview. The articles are drafts for Favour to edit, and the forms do not send anything yet.</p>
-${header}<main id="main">${out}</main>${footer}
+${header}<main id="main">${out.replace(/src="\/(pictures\/[\w-]+\.jpg)"/g, (m, f) => `src="data:image/jpeg;base64,${readFileSync(`public/${f}`, 'base64')}"`)}</main>${footer}
 <script>{
 document.documentElement.classList.add('js');
 const nav=document.getElementById('nav'),burger=document.querySelector('.burger'),views=[...document.querySelectorAll('.view')];
