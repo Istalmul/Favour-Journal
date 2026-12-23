@@ -82,6 +82,8 @@ label{display:block;font:500 15px/1.4 var(--ui);margin-bottom:6px}
 .after{padding-block:18px 30px!important}.after .chips{margin:26px 0}.share{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin:20px 0 0;font:500 15.5px/1.4 var(--ui)}.share a,.share button{padding:12px 0;min-height:44px;color:var(--wine);background:none;border:0;font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 
 .aboutpage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.aboutpage .prose{padding:clamp(44px,6vw,90px) var(--pad) clamp(44px,6vw,90px) clamp(24px,5vw,72px);max-width:760px}.aboutpage .scene{aspect-ratio:4/5;position:sticky;top:60px;max-height:calc(100vh - 60px);width:100%;align-self:start}.portrait img{object-position:50% 20%}.aboutpage .signup{margin:30px 0}
+/* The columns match the shapes of the two pictures, so they stand at the same height. */
+.pair{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);max-width:1040px}.pair figure{margin:0}.pair img{display:block;width:100%;height:auto}.pair figcaption{margin-top:12px;font:15.5px/1.45 var(--ui);color:var(--soft)}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 80px;max-width:calc(1240px + 2*var(--pad))}.split h1{margin-bottom:18px}.soc a{margin-right:22px}
 .split .plate{margin-top:36px;width:100%;height:auto;aspect-ratio:4/3}.stack input,.stack select,.stack textarea{margin-bottom:20px}
 .msg{min-height:56vh;align-content:center}.msg form{margin-top:8px}
@@ -161,6 +163,7 @@ footer{background:var(--deep);color:#f0e0d3;padding:clamp(48px,6vw,80px) var(--p
 .top nav a:not(.btn){padding:16px 0;border-bottom:1px solid var(--line);box-shadow:none!important}.top nav .btn{margin-top:18px;min-height:50px}}
 @media(max-width:820px){
 .hero,.aboutpage,.split,.letters>div{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.say-hi{padding:40px var(--pad)}.say-hi .big{width:min(82%,330px)}.scene{aspect-ratio:1/1;max-height:560px}.aboutpage .scene{aspect-ratio:3/2;position:relative;top:0}.aboutpage .portrait{aspect-ratio:4/5;max-height:600px}.aboutpage .prose{padding-inline:var(--pad)}
+.pair{max-width:560px}@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr);gap:32px}}
 .lead{grid-template-columns:minmax(0,1fr)}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ruled{grid-template-columns:minmax(0,1fr)}.ruled>:first-child{text-align:left;border:0;padding:0 0 14px}.ruled>:last-child{padding-left:20px;border-left:1.5px solid var(--gold)}.ruled .margin:empty{display:none}
 .piece header .margin{display:flex;gap:6px 22px;flex-wrap:wrap}.piece header .margin p{margin:0}
