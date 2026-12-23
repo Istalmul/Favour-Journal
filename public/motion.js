@@ -62,7 +62,8 @@ up.addEventListener('click', e => {
   if (!e.detail) document.querySelector('.mark').focus({ preventScroll: true });
 });
 document.body.append(up);
-const place = () => { bar.classList.toggle('small', scrollY > 40); up.classList.toggle('on', scrollY > innerHeight * 1.2); };
+const opening = document.querySelector('.hero');
+const place = () => { bar.classList.toggle('small', scrollY > 40); if (opening) document.body.classList.toggle('past', opening.getBoundingClientRect().bottom < bar.offsetHeight / 2); up.classList.toggle('on', scrollY > innerHeight * 1.2); };
 addEventListener('scroll', place, { passive: true }); place();
 
 // The films on the front page and the Contact page play by themselves. People who ask for less motion keep the still picture.
