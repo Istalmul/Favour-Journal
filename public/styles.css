@@ -33,6 +33,7 @@ label{display:block;font:500 17px/1.4 var(--ui);margin-bottom:6px}
 .top nav .btn{min-height:44px;padding:8px 18px}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(78vh,760px)}
+.hero .scene img{object-position:50% 78%}
 .say-hi{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,5vw,80px) 48px var(--pad)}
 .say-hi .big{width:min(100%,430px);height:auto;color:var(--wine);margin-bottom:clamp(28px,4vw,52px)}
 .say-hi h1{font-size:clamp(2.6rem,4.7vw,4.2rem);margin-bottom:18px;color:var(--ink)}.say-hi p{max-width:29em}.say-hi p:last-child{margin:10px 0 0}
@@ -165,7 +166,7 @@ footer{background:var(--deep);color:#f0e0d3;padding:clamp(48px,6vw,80px) var(--p
 .menu>div{overflow:hidden}.top nav .menu a:not(.btn){display:block;padding:12px 0 12px 18px;font-size:16.5px}.top nav .menu a:last-child{margin-bottom:12px}
 .top nav a:not(.btn){padding:16px 0;border-bottom:1px solid var(--line);box-shadow:none!important}.top nav .btn{margin-top:18px;min-height:50px}}
 @media(max-width:820px){
-.hero,.aboutpage,.split,.letters>div{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.say-hi{padding:40px var(--pad)}.say-hi .big{width:min(82%,330px)}.scene{aspect-ratio:1/1;max-height:560px}.aboutpage .scene{aspect-ratio:3/2;position:relative;top:0}.aboutpage .portrait{aspect-ratio:4/5;max-height:600px}.aboutpage .prose{padding-inline:var(--pad)}
+.hero,.aboutpage,.split,.letters>div{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.say-hi{padding:40px var(--pad)}.say-hi .big{width:min(82%,330px)}.scene{aspect-ratio:1/1;max-height:560px}.hero .scene{width:100%;aspect-ratio:4/5}.aboutpage .scene{aspect-ratio:3/2;position:relative;top:0}.aboutpage .portrait{aspect-ratio:4/5;max-height:600px}.aboutpage .prose{padding-inline:var(--pad)}
 .pair{max-width:560px}@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr);gap:32px}}
 .lead{grid-template-columns:minmax(0,1fr)}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ruled{grid-template-columns:minmax(0,1fr)}.ruled>:first-child{text-align:left;border:0;padding:0 0 14px}.ruled>:last-child{padding-left:20px;border-left:1.5px solid var(--gold)}.ruled .margin:empty{display:none}
