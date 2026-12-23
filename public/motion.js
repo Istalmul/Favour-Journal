@@ -66,6 +66,17 @@ const opening = document.querySelector('.hero');
 const place = () => { bar.classList.toggle('small', scrollY > 40); if (opening) document.body.classList.toggle('past', opening.getBoundingClientRect().bottom < bar.offsetHeight / 2); up.classList.toggle('on', scrollY > innerHeight * 1.2); };
 addEventListener('scroll', place, { passive: true }); place();
 
+// The stacked photos on the About page: a print settles back a little while the next one slides over it.
+const prints = calm ? [] : [...document.querySelectorAll('.prints figure')];
+if (prints.length) {
+  const settle = () => {
+    const boxes = prints.map(f => f.getBoundingClientRect());
+    if (!boxes[0].height || boxes[0].top > innerHeight || boxes.at(-1).bottom < 0) return;
+    prints.forEach((f, i) => { if (boxes[i + 1]) f.style.setProperty('--under', Math.max(0, Math.min(1, 1 - (boxes[i + 1].top - boxes[i].top) / boxes[i].height)).toFixed(3)); });
+  };
+  addEventListener('scroll', settle, { passive: true }); addEventListener('resize', settle); settle();
+}
+
 // The films on the front page and the Contact page play by themselves. People who ask for less motion keep the still picture.
 const film = document.querySelector('.scene video');
 if (film && calm) { film.autoplay = false; film.pause(); film.load(); }
