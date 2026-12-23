@@ -1,2 +1,4 @@
 /brand/*
   Cache-Control: public, max-age=604800
+/pictures/front-page-film.*
+  Cache-Control: public, max-age=86400
