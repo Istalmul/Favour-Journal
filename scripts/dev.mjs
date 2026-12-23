@@ -5,7 +5,7 @@ import { createApp } from '../lib/app.mjs';
 import { fileStore, Journal } from '../lib/store.mjs';
 const port = process.env.PORT || 8888;
 const app = createApp({ journal: new Journal(fileStore(process.env.DATA || '.data')), env: { ADMIN_PASSWORD: 'desk', ...process.env } });
-const types = { css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg' };
+const types = { css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', mp4: 'video/mp4', webm: 'video/webm' };
 createServer(async (q, s) => {
   const path = new URL(q.url, 'http://x').pathname;
   if (/^\/[\w/.-]+\.\w+$/.test(path) && !path.includes('..')) try { const f = await readFile('public' + path); s.setHeader('content-type', types[path.split('.').pop()] || 'text/plain'); return s.end(f); } catch {}
