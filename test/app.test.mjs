@@ -62,3 +62,8 @@ test('contact messages arrive and spam traps are ignored', async () => {
   await post(app, '/contact', { name: 'B', email: 'b@x.test', message: 'Spam', website: 'x' });
   assert.equal((await journal.all('messages/')).length, 1);
 });
+test('the Categories menu lists every subject and the page loads its motion files', async () => {
+  const { app } = make(), t = await (await get(app, '/')).text(), menu = t.match(/id="subjects-menu">([\s\S]*?)<\/div>/)[1];
+  assert.equal(menu.match(/href="\/categories\//g).length, 6);
+  for (const f of ['/site.js', '/vendor/lenis.js', '/motion.js']) assert.ok(t.includes(`<script src="${f}" defer>`));
+});
