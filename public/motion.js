@@ -65,50 +65,17 @@ document.body.append(up);
 const place = () => { bar.classList.toggle('small', scrollY > 40); up.classList.toggle('on', scrollY > innerHeight * 1.2); };
 addEventListener('scroll', place, { passive: true }); place();
 
-// The front page film moves only while the page does. Its frames arrive in one file and are used as soon as they land.
-// People who save data or ask for less motion keep the still picture.
-const film = document.querySelector('[data-film]');
-if (film && !calm && !navigator.connection?.saveData) {
-  const hero = film.closest('.hero'), pen = film.getContext('2d'), frames = [], ready = new Map();
-  let total = 0, shown = -1, busy = false, queued = 0;
-  // The film goes round without a visible cut, one frame for every few pixels of scrolling, for as long as it is on screen.
-  const wanted = () => hero.getBoundingClientRect().bottom < 0 && shown >= 0 ? shown : Math.floor(Math.max(0, scrollY) / 8) % total;
-  // A few unpacked frames are kept, so going back and forth is instant without filling a phone's memory.
-  const unpack = async i => {
-    if (ready.has(i)) return ready.get(i);
-    const picture = await createImageBitmap(frames[i]);
-    ready.set(i, picture);
-    if (ready.size > 12) { const [far] = [...ready.keys()].sort((a, b) => Math.abs(b - i) - Math.abs(a - i)); ready.get(far).close(); ready.delete(far); }
-    return picture;
-  };
-  const draw = async () => {
-    queued = 0;
-    if (busy || !frames.length) return;
-    busy = true;
-    try {
-      for (let i; (i = Math.min(wanted(), frames.length - 1)) !== shown;) { pen.drawImage(await unpack(i), 0, 0, film.width, film.height); shown = i; }
-    } finally { busy = false; }
-  };
-  const ask = () => { queued ||= requestAnimationFrame(draw); };
-  const load = async () => {
-    const res = await fetch(film.dataset.film);
-    if (!res.ok) return;
-    const reader = res.body.getReader();
-    let kept = new Uint8Array(0), sizes;
-    for (let part; !(part = await reader.read()).done;) {
-      const all = new Uint8Array(kept.length + part.value.length); all.set(kept); all.set(part.value, kept.length); kept = all;
-      if (!sizes) {
-        const view = new DataView(kept.buffer);
-        if (kept.length < 4 || kept.length < 4 + view.getUint32(0, true) * 4) continue;
-        total = view.getUint32(0, true); sizes = Array.from({ length: total }, (_, i) => view.getUint32(4 + i * 4, true)); kept = kept.slice(4 + total * 4);
-      }
-      let from = 0;
-      while (frames.length < total && kept.length - from >= sizes[frames.length]) { const size = sizes[frames.length]; frames.push(new Blob([kept.slice(from, from + size)], { type: 'image/webp' })); from += size; }
-      if (from) { kept = kept.slice(from); ask(); }
-    }
-  };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  load().catch(() => {});
+// The front page film plays by itself. People who ask for less motion keep the still picture.
+const film = document.querySelector('.hero video');
+if (film && calm) { film.autoplay = false; film.pause(); film.load(); }
+else if (film) {
+  const play = () => film.play().catch(() => {});
+  // Some browsers refuse a video that the server cannot send in pieces, so they get the whole file at once.
+  const whole = async () => { film.src = URL.createObjectURL(await (await fetch('/pictures/writing-desk.mp4')).blob()); play(); };
+  if (film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) whole().catch(() => {});
+  else film.lastElementChild.addEventListener('error', () => whole().catch(() => {}), { once: true });
+  // A phone that saves battery may hold the film back until the page is touched.
+  if (film.paused) { play(); addEventListener('pointerdown', () => { if (film.paused) play(); }, { once: true }); }
 }
 
 if (mouse) {

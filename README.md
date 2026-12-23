@@ -25,7 +25,7 @@ Then add these under the Worker's Settings, Variables and Secrets, each as a **S
 
 ## Where things are
 - `lib/render.mjs` the pages, `public/styles.css` the look, `lib/plates.mjs` the illustrations
-- `scripts/film.mjs` turns a video into the front page film that moves with scrolling (`public/pictures/front-page-film.*`)
+- `scripts/film.mjs` prepares a video for the front page, where it plays by itself on repeat (`public/pictures/writing-desk.*`)
 - `public/motion.js` the movement: smooth scrolling, reveals, spotlight, tilt, magnetic buttons and the pointer ring. `public/site.js` holds the menus and forms
 - `lib/desk.mjs` the writing desk, `lib/app.mjs` what each address does, `lib/store.mjs` where writing is kept (a Cloudflare D1 database, with pictures in KV)
 - `worker.mjs` the way in on Cloudflare, including the limit on form posts
