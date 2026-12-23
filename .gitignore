@@ -1,5 +1,6 @@
 node_modules
-.netlify
+.wrangler
+.dev.vars
 .data
 .env
 public/vendor
