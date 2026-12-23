@@ -11,5 +11,11 @@
   "d1_databases": [{ "binding": "DB", "database_name": "favour-journal", "database_id": "e35e0719-08b0-4d16-8ab8-7dd437323a25" }],
   "kv_namespaces": [{ "binding": "PICTURES", "id": "9be4d60ba9be4cf08df0bf2c4cdf7b70" }],
   "ratelimits": [{ "name": "POSTS", "namespace_id": "7301", "simple": { "limit": 20, "period": 60 } }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Trial versions made from pull requests. They have their own empty database and pictures, so they cannot touch the real journal.
+  "previews": {
+    "d1_databases": [{ "binding": "DB", "database_name": "favour-journal-preview", "database_id": "183fa22c-3f4e-4623-9e0e-1e344721d104" }],
+    "kv_namespaces": [{ "binding": "PICTURES", "id": "75bc9c607f9c417d870b196b24a92d62" }],
+    "ratelimits": [{ "name": "POSTS", "namespace_id": "7302", "simple": { "limit": 20, "period": 60 } }]
+  }
 }
