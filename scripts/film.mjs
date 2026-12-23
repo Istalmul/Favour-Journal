@@ -2,6 +2,7 @@
 // Seeking inside a real video stutters on many phones, so the page draws these frames instead.
 // The end of the video melts into its beginning, so the film can go round and round with no visible cut.
 // Usage: node scripts/film.mjs video.mp4 (needs ffmpeg). Layout: frame count, then each frame's size, then the frames, all sizes as 32-bit little-endian.
+// Browsers keep the film for a day, so raise the ?v= number after front-page-film.bin in lib/render.mjs when it changes.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
