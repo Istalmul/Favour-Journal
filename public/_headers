@@ -2,3 +2,5 @@
   Cache-Control: public, max-age=604800
 /pictures/writing-desk.*
   Cache-Control: public, max-age=86400
+/pictures/say-hello.*
+  Cache-Control: public, max-age=86400
