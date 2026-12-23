@@ -71,6 +71,7 @@ test('social accounts show by name, and can be changed or removed at the desk', 
   const { app } = make(), c = await signIn(app), read = async () => (await get(app, '/contact')).text();
   let t = await read();
   for (const [u, h] of [['https://www.instagram.com/the_graced_queen_/', 'the_graced_queen_'], ['https://www.instagram.com/facodes_/', 'facodes_'], ['https://www.tiktok.com/@facodes', 'facodes']]) assert.equal(t.split(`href="${u}"`).length - 1, 2, u), assert.ok(t.includes(`>@${h}</span>`));
+  assert.equal(t.split('class="app"').length - 1, 6);
   await post(app, '/desk/settings', { instagram: 'https://www.instagram.com/new_name?igsh=abc', instagram2: '', tiktok: '' }, c);
   t = await read();
   assert.ok(t.includes('href="https://www.instagram.com/new_name"') && !/facodes|igsh/.test(t));
