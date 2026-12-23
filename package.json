@@ -1,0 +1,25 @@
+{
+  "name": "the-favour-journal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/dev.mjs",
+    "test": "node --test test/*.test.mjs",
+    "brand": "node scripts/brand.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "@netlify/functions": "^7.1.1",
+    "quill": "^2.0.3",
+    "sanitize-html": "^2.19.0"
+  },
+  "devDependencies": {
+    "opentype.js": "^2.0.2"
+  }
+}
