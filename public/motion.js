@@ -77,6 +77,36 @@ if (prints.length) {
   addEventListener('scroll', settle, { passive: true }); addEventListener('resize', settle); settle();
 }
 
+// The name on the front page film, drawn as a picture. Phones that force a dark theme turn burgundy lettering pink and its light into a smudge, but leave a canvas alone.
+document.documentElement.classList.toggle('samsung', /SamsungBrowser/.test(navigator.userAgent));
+const name = document.querySelector('.say-hi .big');
+if (name && self.ResizeObserver) {
+  const sheet = document.createElement('canvas'), pen = sheet.getContext('2d'), logo = name.querySelector('svg');
+  sheet.setAttribute('role', 'img'); sheet.setAttribute('aria-label', logo.getAttribute('aria-label'));
+  name.append(sheet);
+  const GLOW = [[0, .92], [.5, .85], [.76, .44], [1, 0]];
+  const ink = () => {
+    const w = name.offsetWidth, h = name.offsetHeight, sharp = Math.min(3, devicePixelRatio || 1), css = getComputedStyle(name), left = parseFloat(css.paddingLeft), top = parseFloat(css.paddingTop);
+    if (!w || !h) return;
+    sheet.width = Math.round(w * sharp); sheet.height = Math.round(h * sharp);
+    pen.setTransform(sheet.width / 2, 0, 0, sheet.height / 2, sheet.width / 2, sheet.height / 2);
+    const light = pen.createRadialGradient(0, 0, 0, 0, 0, 1);
+    for (const [at, much] of GLOW) light.addColorStop(at, `rgba(250,236,224,${much})`);
+    pen.fillStyle = light; pen.fillRect(-1, -1, 2, 2);
+    const size = (w - left - parseFloat(css.paddingRight)) / logo.viewBox.baseVal.width * sharp;
+    for (const p of logo.querySelectorAll('path')) {
+      const look = getComputedStyle(p);
+      const [x, y] = (p.getAttribute('transform')?.match(/-?[\d.]+/g) || [0, 0]).map(Number), shape = new Path2D(p.getAttribute('d')), rule = p.getAttribute('fill') !== 'currentColor';
+      pen.setTransform(size, 0, 0, size, left * sharp + x * size, top * sharp + y * size);
+      pen.lineJoin = 'round'; pen.lineWidth = rule ? 4 : parseFloat(look.strokeWidth); pen.strokeStyle = pen.fillStyle = rule ? '#b49356' : css.color;
+      if (!rule) pen.fill(shape);
+      pen.stroke(shape);
+    }
+    name.classList.add('inked');
+  };
+  new ResizeObserver(ink).observe(name);
+}
+
 // The films on the front page and the Contact page play by themselves. People who ask for less motion keep the still picture.
 const film = document.querySelector('.scene video');
 if (film && calm) { film.autoplay = false; film.pause(); film.load(); }
