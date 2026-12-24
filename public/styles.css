@@ -1,4 +1,4 @@
-:root{color-scheme:light;--cream:#f5efe6;--paper:#fcf8f1;--wine:#70283d;--deep:#4f1828;--gold:#b49356;--gilt:#76592a;--ink:#292525;--soft:#5c5250;--line:#dccfbb;
+:root{color-scheme:only light;--cream:#f5efe6;--paper:#fcf8f1;--wine:#70283d;--deep:#4f1828;--gold:#b49356;--gilt:#76592a;--ink:#292525;--soft:#5c5250;--line:#dccfbb;
 
 /* Large headings, then smaller titles and pull quotes, then reading text, then menus and labels. */
 --head:"Libre Caslon Display",Didot,Georgia,serif;--title:Newsreader,Georgia,serif;--body:Newsreader,Georgia,serif;--ui:Jost,system-ui,sans-serif;--pad:max(5vw,20px);
@@ -35,7 +35,9 @@ label{display:block;font:500 17px/1.4 var(--ui);margin-bottom:6px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(78vh,760px)}
 .hero .scene>*{object-position:50% 74%}
 .say-hi{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,5vw,80px) 48px var(--pad)}
-.say-hi .big{width:min(100%,430px);height:auto;color:var(--wine);margin-bottom:clamp(28px,4vw,52px)}
+.say-hi .big{width:min(100%,430px);color:var(--wine);margin-bottom:clamp(28px,4vw,52px)}
+/* The name is drawn a little heavier than the logo file, so its thin strokes hold at this size. */
+.say-hi .big svg{width:100%;height:auto;overflow:visible}.say-hi .big [fill=currentColor]{stroke:currentColor;stroke-width:3.8;stroke-linejoin:round}.say-hi .big path:nth-of-type(2){stroke-width:1.5}.big canvas{display:none}
 .say-hi h1{font-size:clamp(2.6rem,4.7vw,4.2rem);margin-bottom:18px;color:var(--ink)}.say-hi p{max-width:29em}.say-hi p:last-child{margin:10px 0 0}
 .scene{position:relative;overflow:hidden}.scene>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
@@ -195,10 +197,15 @@ a .app,.foot a .app{display:inline-block;width:20px;height:20px;margin:0 10px 0 
 .hero .scene{position:absolute;inset:0;aspect-ratio:auto;max-height:none}.hero .scene>*{object-position:50% 60%}
 /* The name is burgundy, so the film stays bright behind it, with a soft light of its own, and only darkens under the cream words. */
 .hero{--low:clamp(44px,13vh,190px);--words:270px}@media(min-width:560px){.hero{--words:200px}}
-.hero .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(46 18 24/.5),rgb(46 18 24/.6) var(--low),rgb(46 18 24/.74) calc(var(--low) + 75px),rgb(46 18 24/.72) calc(var(--low) + var(--words) - 55px),rgb(46 18 24/.55) calc(var(--low) + var(--words) + 15px),transparent calc(var(--low) + var(--words) + 150px))}
+.hero .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(46 18 24/.4),rgb(46 18 24/.52) var(--low),rgb(46 18 24/.68) calc(var(--low) + 75px),rgb(46 18 24/.67) calc(var(--low) + var(--words) - 55px),rgb(46 18 24/.55) calc(var(--low) + var(--words) + 15px),transparent calc(var(--low) + var(--words) + 150px))}
 .say-hi{position:relative;z-index:1;justify-content:flex-end;padding:32px max(var(--pad),50% - 310px) var(--low);color:var(--cream)}.say-hi h1{color:var(--cream)}
 .say-hi .big{box-sizing:content-box;width:min(82%,380px);margin:-50px -60px -40px;padding:50px 60px 66px;background:radial-gradient(closest-side,rgb(250 236 224/.9),rgb(250 236 224/.82) 50%,rgb(250 236 224/.42) 76%,transparent)}
+.say-hi h1{-webkit-text-stroke:.7px}.say-hi p{font-weight:500}
+/* motion.js redraws the name and its light on a canvas, because browsers that force a dark theme recolour everything else. */
+.big.inked{position:relative;background:none}.big.inked svg{visibility:hidden}.big.inked canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 .say-hi .btn{background:var(--cream);color:var(--wine)}.say-hi .btn:hover{background:#fff}
+/* Samsung's browser turns a light button black with green words. A dark button with light words comes through unharmed. */
+.samsung .say-hi .btn{background:var(--wine);color:#fff;box-shadow:0 0 0 1px rgb(245 239 230/.6)}
 .js body:has(main>:is(.split,.hero)):not(.past) .top::before{background:rgb(52 16 28/.38);border-color:rgb(245 239 230/.22)}
 .js body:has(main>:is(.split,.hero)):not(.past) :is(.mark,.burger){color:var(--cream)}.js body:has(main>:is(.split,.hero)):not(.past) .burger{border-color:rgb(245 239 230/.6)}
 }
